@@ -1,0 +1,57 @@
+#############################################
+# DIP NTIRE 2025 PROJECT - GITIGNORE
+#############################################
+
+########## DATA (RAW + GT) ##########
+# Ignore all contents inside data, but track the folder
+data/**
+!data/.gitkeep
+!data/raw/.gitkeep
+!data/sony/.gitkeep
+
+########## GENERATED OUTPUTS ##########
+# Ignore all contents but keep folders
+baseline/output/**
+!baseline/output/.gitkeep
+
+baseline/logs/**
+!baseline/logs/.gitkeep
+
+logs/**
+!logs/.gitkeep
+
+########## PYTHON / BUILD ARTEFACTS ##########
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+########## ENVIRONMENTS ##########
+.venv/
+venv/
+env/
+.uv/
+.python-version
+
+########## JUPYTER NOISE ##########
+.ipynb_checkpoints/
+
+########## EDITOR / IDE ##########
+.vscode/
+.idea/
+
+########## ARCHIVES ##########
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+
+########## MODELS (OPTIONAL) ##########
+*.pth
+*.ckpt
+*.onnx
+
+########## OS TRASH ##########
+.DS_Store
+Thumbs.db
