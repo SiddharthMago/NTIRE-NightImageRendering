@@ -11,11 +11,22 @@ data/**
 
 ########## GENERATED OUTPUTS ##########
 # Ignore all contents but keep folders
-baseline/output/**
-!baseline/output/.gitkeep
+baseline-A/output/**
+!baseline-A/output/.gitkeep
 
-baseline/logs/**
-!baseline/logs/.gitkeep
+baseline-B/output/**
+!baseline-B/output/.gitkeep
+
+baseline-B/logs/**
+!baseline-B/logs/.gitkeep
+
+pipeline-C/C_output/**
+!pipeline-C/C_output/.gitkeep
+
+pipeline-C/C2_output/**
+!pipeline-C/C2_output/.gitkeep
+
+
 
 logs/**
 !logs/.gitkeep
