@@ -1,6 +1,8 @@
-from PIL import Image
-import json
 import os
+import json
+import torch
+from PIL import Image
+from collections import OrderedDict
 
 def json_read(fname, **kwargs):
     with open(fname) as j:
@@ -54,3 +56,25 @@ def rename_img(img_path):
         os.rename(img_path, img_path[:-len('jpeg')] + 'jpg')
     else:
         os.rename(img_path, img_path[:-len('JPG')] + 'jpg')
+
+def get_net(NET, checkpoint_path, device):
+    net = NET()
+    load_net = torch.load(checkpoint_path, map_location="cpu")
+    if 'model_state_dict' in load_net:
+        load_net = load_net['model_state_dict']
+    elif 'state_dict' in load_net:
+        load_net = load_net['state_dict']
+    elif 'model' in load_net:
+        load_net = load_net['model']
+    elif 'params' in load_net:
+        load_net = load_net['params']
+    else:
+        pass
+    new_state_dict = OrderedDict()
+    for key, value in load_net.items():
+        new_key = key.replace("module.", "") if key.startswith("module.") else key
+        new_state_dict[new_key] = value
+    net.load_state_dict(new_state_dict, strict=True)
+    net = net.to(device)
+    net = net.eval()
+    return net
